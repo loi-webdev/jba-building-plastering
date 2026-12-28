@@ -1,747 +1,1826 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>JBA Building &amp; Plastering | Keynsham, Bristol &amp; Bath</title>
-  <meta name="description" content="5.0★ rated plasterer and builder in Keynsham (BS31) with 46 five-star Google reviews. Plastering, Venetian plastering, exterior rendering, extensions and renovations across Keynsham, Bristol &amp; Bath." />
+  <meta name="description" content="5.0★ rated plasterer and builder in Keynsham (BS31) with 46 Google reviews. Plastering, skimming, Venetian plastering, exterior rendering, extensions and renovations across Keynsham, Bristol and Bath." />
   <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
-
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            plaster: '#FAF8F4',
-            stoneSoft: '#F1ECE3',
-            stoneBorder: '#E2D9CA',
-            charcoal: '#14171B',
-            charcoalSoft: '#1D2228',
-            gold: '#C59B38',
-            goldDeep: '#A88125',
-            goldLight: '#F6EED9',
-          },
-          fontFamily: {
-            display: ['Outfit', 'sans-serif'],
-            body: ['Plus Jakarta Sans', 'sans-serif'],
-          },
-          boxShadow: {
-            card: '0 8px 30px -12px rgba(20, 23, 27, 0.08)',
-            lift: '0 18px 40px -16px rgba(20, 23, 27, 0.16)',
-          },
-        },
-      },
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
-    html, body {
+    :root {
+      --dark: #0D0E10;
+      --dark-bar: #090A0C;
+      --dark-soft: #17191D;
+      --dark-line: rgba(255, 255, 255, 0.16);
+      --white: #FFFFFF;
+      --warm-light: #F5F4F0;
+      --light-line: #E3DFD8;
+      --ink: #161719;
+      --muted: #52555A;
+      --gold: #B89B72;
+      --gold-hover: #A2855C;
+      --star: #E6AE35;
+      --footer-bar: #23252A;
+      --radius: 4px;
+      --container: 1180px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
       overflow-x: hidden;
-      background-color: #FAF8F4;
-      color: #14171B;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      -webkit-tap-highlight-color: transparent;
     }
-    h1, h2, h3, h4, .font-display {
-      font-family: 'Outfit', sans-serif;
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink);
+      background-color: var(--dark);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
-    .gold-gradient {
-      background: linear-gradient(135deg, #D4AD4E 0%, #B78D2B 100%);
+
+    img {
+      display: block;
+      max-width: 100%;
     }
-    .hero-pattern {
-      background-image: radial-gradient(rgba(197, 155, 56, 0.14) 1px, transparent 1px);
-      background-size: 22px 22px;
+
+    a {
+      color: inherit;
+      text-decoration: none;
     }
-    /* Prevent bottom bar overlapping footer on mobile */
-    @media (max-width: 767px) {
-      body {
-        padding-bottom: 78px;
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-gold {
+      background-color: var(--gold);
+      color: #111111;
+      border-color: var(--gold);
+    }
+
+    .btn-gold:hover {
+      background-color: var(--gold-hover);
+      border-color: var(--gold-hover);
+    }
+
+    .btn-outline-white {
+      background-color: rgba(13, 14, 16, 0.45);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.85);
+    }
+
+    .btn-outline-white:hover {
+      background-color: var(--white);
+      color: #111111;
+    }
+
+    .btn-dark {
+      background-color: var(--dark);
+      color: var(--white);
+      border-color: var(--dark);
+    }
+
+    .btn-dark:hover {
+      background-color: #26292E;
+      border-color: #26292E;
+    }
+
+    /* 1. Top Utility Strip */
+    .topbar {
+      background-color: var(--dark-bar);
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 36px;
+      padding: 6px 0;
+    }
+
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .topbar-stars {
+      color: var(--star);
+      letter-spacing: 1px;
+      font-size: 12px;
+    }
+
+    .topbar a:hover {
+      color: var(--gold);
+    }
+
+    /* 2. Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(13, 14, 16, 0.97);
+      border-bottom: 1px solid var(--dark-line);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      height: 76px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      border: 1px solid rgba(184, 155, 114, 0.55);
+      background-color: #000;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 11px;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .main-nav a {
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
+      transition: color 0.15s ease;
+    }
+
+    .main-nav a:hover {
+      color: var(--gold);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      background-color: transparent;
+      border: 1px solid var(--dark-line);
+      border-radius: var(--radius);
+      color: var(--white);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mobile-nav {
+      display: none;
+      background-color: var(--dark-soft);
+      border-top: 1px solid var(--dark-line);
+      padding: 12px 24px 18px;
+    }
+
+    .mobile-nav.open {
+      display: block;
+    }
+
+    .mobile-nav a {
+      display: block;
+      padding: 11px 0;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--white);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .mobile-nav a:last-child {
+      border-bottom: 0;
+    }
+
+    /* 3. Full-Bleed Hero Banner */
+    .hero {
+      position: relative;
+      min-height: 540px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--white);
+      background-image: url('assets/vaulted-loft.jpg');
+      background-size: cover;
+      background-position: center 22%;
+      padding: 84px 0 92px;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 11, 13, 0.64);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.95rem, 4vw, 3.15rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: var(--gold);
+      margin-top: 4px;
+    }
+
+    .hero-text {
+      margin: 22px auto 0;
+      max-width: 640px;
+      font-size: 16px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .hero-buttons {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .hero-trust {
+      margin-top: 26px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-trust .stars {
+      color: var(--star);
+      margin-right: 6px;
+      letter-spacing: 2px;
+      font-size: 13px;
+    }
+
+    /* 4. 4-Box Trust Row on Black */
+    .trust-section {
+      background-color: var(--dark);
+      padding: 52px 0 64px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 0;
+    }
+
+    .trust-box {
+      border-radius: var(--radius);
+      padding: 28px 22px;
+      text-align: center;
+      background-color: var(--white);
+      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .trust-box.featured {
+      background-color: var(--gold);
+      color: #111111;
+      border-color: var(--gold);
+    }
+
+    .trust-box svg {
+      width: 32px;
+      height: 32px;
+      margin: 0 auto 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.7;
+    }
+
+    .trust-box h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .trust-box p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .trust-box.featured p {
+      color: #1F1B15;
+    }
+
+    /* 5. Verified Customer Reviews on Dark */
+    .reviews-section {
+      background-color: var(--dark);
+      color: var(--white);
+      padding: 16px 0 76px;
+      border-bottom: 1px solid var(--dark-line);
+    }
+
+    .section-head-center {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 38px;
+    }
+
+    .section-head-center h2 {
+      margin: 0;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.22;
+    }
+
+    .reviews-section .section-head-center h2 {
+      color: var(--gold);
+    }
+
+    .reviews-meta {
+      margin-top: 10px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.8);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .reviews-meta .stars {
+      color: var(--star);
+      letter-spacing: 1px;
+    }
+
+    .reviews-meta a {
+      color: var(--gold);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .review-card {
+      background-color: var(--white);
+      color: var(--ink);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid #EAE6DE;
+    }
+
+    .review-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .review-stars {
+      color: var(--star);
+      font-size: 16px;
+      letter-spacing: 1px;
+      line-height: 1;
+    }
+
+    .google-g {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .review-quote {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #2B2D30;
+    }
+
+    .review-author {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #ECEAE4;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .review-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: var(--gold);
+      color: #111111;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .review-name {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .review-time {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .reviews-cta {
+      margin-top: 34px;
+      text-align: center;
+    }
+
+    /* 6. Services Photo Grid on Soft Warm Grey */
+    .services-section {
+      background-color: var(--warm-light);
+      color: var(--ink);
+      padding: 76px 0;
+    }
+
+    .services-section .section-head-center h2 {
+      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .services-section .section-head-center p {
+      margin: 12px auto 0;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .service-tile {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      padding: 0;
+      border: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background-color: #1C1E22;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .service-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .service-tile:hover img {
+      transform: scale(1.04);
+    }
+
+    .service-tile::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10, 11, 13, 0.9) 0%, rgba(10, 11, 13, 0.42) 48%, rgba(10, 11, 13, 0.08) 100%);
+    }
+
+    .service-tile-content {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1;
+      padding: 20px;
+      color: var(--white);
+    }
+
+    .service-tile-content h3 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--white);
+    }
+
+    .service-tile-content p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.48;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .service-tile-hint {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 1;
+      background-color: rgba(13, 14, 16, 0.78);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 9px;
+      border-radius: var(--radius);
+    }
+
+    .services-more {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .services-more a {
+      color: var(--ink);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 3px;
+    }
+
+    .services-more a:hover {
+      color: #6B5636;
+    }
+
+    /* 7. Edge-to-Edge 50/50 About Split */
+    .about-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: var(--dark-soft);
+      color: var(--white);
+    }
+
+    .about-copy {
+      padding: 72px 56px 72px max(24px, calc((100vw - var(--container)) / 2 + 24px));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .about-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .about-brand-row img {
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      border: 1px solid rgba(184, 155, 114, 0.6);
+      background-color: #000;
+    }
+
+    .eyebrow {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+
+    .about-copy h2 {
+      margin: 0;
+      font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--white);
+    }
+
+    .about-quote {
+      margin: 0 0 26px;
+      padding: 0 0 0 18px;
+      border-left: 3px solid var(--gold);
+      font-size: 15px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .about-quote cite {
+      display: block;
+      margin-top: 10px;
+      font-style: normal;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      border-top: 1px solid var(--dark-line);
+    }
+
+    .hours-table td {
+      padding: 9px 0;
+      border-bottom: 1px solid var(--dark-line);
+    }
+
+    .hours-table td:first-child {
+      color: rgba(255, 255, 255, 0.7);
+      padding-right: 16px;
+    }
+
+    .hours-table td:last-child {
+      color: var(--white);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .about-photo {
+      min-height: 440px;
+      max-height: 540px;
+      overflow: hidden;
+      background-color: #111;
+    }
+
+    .about-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* 8. Warm Sand-Gold Contact Block on Crisp White */
+    .contact-section {
+      background-color: var(--white);
+      padding: 80px 24px;
+    }
+
+    .contact-box {
+      max-width: 1080px;
+      margin: 0 auto;
+      background-color: var(--gold);
+      color: #111111;
+      border-radius: var(--radius);
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .contact-form label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #1B1813;
+      margin-bottom: 5px;
+    }
+
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+      width: 100%;
+      background-color: var(--white);
+      color: var(--ink);
+      border: 1px solid rgba(17, 17, 17, 0.14);
+      border-radius: var(--radius);
+      padding: 11px 13px;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+
+    .contact-form input:focus,
+    .contact-form select:focus,
+    .contact-form textarea:focus {
+      outline: 2px solid var(--dark);
+      outline-offset: 0;
+    }
+
+    .contact-form textarea {
+      min-height: 104px;
+      resize: vertical;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .contact-info h2 {
+      margin: 0 0 14px;
+      font-size: clamp(1.7rem, 2.8vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.18;
+      color: #111111;
+    }
+
+    .contact-info p {
+      margin: 0 0 22px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: #1E1A14;
+    }
+
+    .contact-details {
+      list-style: none;
+      margin: 22px 0 0;
+      padding: 18px 0 0;
+      border-top: 1px solid rgba(17, 17, 17, 0.22);
+      font-size: 14px;
+      color: #1A1611;
+    }
+
+    .contact-details li {
+      margin-bottom: 8px;
+    }
+
+    .contact-details strong {
+      color: #111111;
+    }
+
+    /* 9. FAQ Accordion on Black */
+    .faq-section {
+      background-color: var(--dark);
+      color: var(--white);
+      padding: 76px 0;
+    }
+
+    .faq-section .section-head-center h2 {
+      color: var(--gold);
+    }
+
+    .faq-list {
+      max-width: 880px;
+      margin: 0 auto;
+      border-top: 1px solid var(--dark-line);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--dark-line);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 20px 4px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: '+';
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--gold);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after {
+      content: '\2212';
+    }
+
+    .faq-answer {
+      padding: 0 4px 22px;
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: rgba(255, 255, 255, 0.8);
+      max-width: 780px;
+    }
+
+    /* 10. Classic 3-Column White Footer + Neutral Towns Bar */
+    .site-footer {
+      background-color: var(--white);
+      color: var(--ink);
+      border-top: 1px solid var(--light-line);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      padding: 58px 0 46px;
+    }
+
+    .footer-col h3 {
+      margin: 0 0 16px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--gold);
+      display: inline-block;
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 14px;
+    }
+
+    .footer-links li {
+      margin-bottom: 9px;
+      color: var(--muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    .footer-rating {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--light-line);
+      font-size: 13px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .footer-rating .stars {
+      color: var(--star);
+      letter-spacing: 1px;
+      font-size: 15px;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .footer-bottom {
+      background-color: var(--footer-bar);
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 12.5px;
+      text-align: center;
+      padding: 20px 24px;
+    }
+
+    .footer-towns {
+      margin: 0 0 8px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .footer-copy {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 12px;
+    }
+
+    /* Mobile Sticky Bottom Bar */
+    .mobile-bar {
+      display: none;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background-color: rgba(9, 10, 12, 0.92);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-panel {
+      position: relative;
+      max-width: 900px;
+      width: 100%;
+      background-color: var(--dark-soft);
+      border: 1px solid var(--dark-line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background-color: rgba(13, 14, 16, 0.88);
+      color: var(--white);
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .lightbox-close:hover {
+      background-color: var(--gold);
+      color: #111111;
+    }
+
+    .lightbox-img-wrap {
+      background-color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-height: 70vh;
+    }
+
+    .lightbox-img-wrap img {
+      max-height: 70vh;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .lightbox-caption {
+      padding: 18px 22px;
+      color: var(--white);
+    }
+
+    .lightbox-caption h3 {
+      margin: 0 0 4px;
+      font-size: 18px;
+      color: var(--gold);
+    }
+
+    .lightbox-caption p {
+      margin: 0;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .trust-grid {
+        grid-template-columns: repeat(2, 1fr);
+        margin-top: 0;
+      }
+
+      .reviews-grid,
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-split {
+        grid-template-columns: 1fr;
+      }
+
+      .about-copy {
+        padding: 56px 24px;
+        max-width: var(--container);
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      .about-photo {
+        min-height: 320px;
+        max-height: 420px;
+      }
+
+      .contact-box {
+        grid-template-columns: 1fr;
+        padding: 36px 28px;
+        gap: 32px;
       }
     }
-    /* Subtle modal animation */
-    #lightbox[data-open="true"] {
-      display: flex;
-      animation: fadeIn 180ms ease-out;
+
+    @media (max-width: 900px) {
+      .topbar {
+        display: none;
+      }
+
+      .main-nav {
+        display: none;
+      }
+
+      .header-actions .btn {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
     }
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
+
+    @media (max-width: 680px) {
+      body {
+        padding-bottom: 66px;
+      }
+
+      .container {
+        padding: 0 18px;
+      }
+
+      .header-inner {
+        height: 66px;
+      }
+
+      .brand img {
+        width: 40px;
+        height: 40px;
+      }
+
+      .brand-name {
+        font-size: 14.5px;
+      }
+
+      .hero {
+        min-height: 460px;
+        padding: 64px 0 80px;
+      }
+
+      .hero-content {
+        padding: 0 18px;
+      }
+
+      .hero-text {
+        font-size: 14.5px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-buttons .btn {
+        width: 100%;
+      }
+
+      .trust-section {
+        padding: 36px 0 48px;
+      }
+
+      .trust-grid {
+        grid-template-columns: 1fr;
+        margin-top: 0;
+        gap: 12px;
+      }
+
+      .reviews-grid,
+      .services-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .reviews-section,
+      .services-section,
+      .faq-section {
+        padding: 54px 0;
+      }
+
+      .contact-section {
+        padding: 50px 16px;
+      }
+
+      .contact-box {
+        padding: 26px 20px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .about-photo {
+        min-height: 280px;
+      }
+
+      .footer-grid {
+        gap: 28px;
+        padding: 44px 0 36px;
+      }
+
+      .mobile-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 45;
+        background-color: var(--dark);
+        border-top: 1px solid var(--dark-line);
+      }
+
+      .mobile-bar a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 15px 10px;
+        font-size: 14px;
+        font-weight: 600;
+        text-align: center;
+      }
+
+      .mobile-bar a:first-child {
+        color: var(--white);
+        background-color: var(--dark);
+      }
+
+      .mobile-bar a:last-child {
+        color: #111111;
+        background-color: var(--gold);
+      }
     }
   </style>
 </head>
-<body class="bg-plaster text-charcoal antialiased">
+<body>
 
-  <!-- Top Utility Bar (Desktop) -->
-  <div class="hidden md:block bg-charcoal text-white/85 text-xs">
-    <div class="max-w-6xl mx-auto px-6 py-2 flex items-center justify-between">
-      <div class="flex items-center gap-5">
-        <span class="inline-flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-          189 Park Rd, Keynsham, Bristol BS31 1AT
-        </span>
-        <span class="inline-flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          Mon–Fri 7:30 am – 7:30 pm &middot; Sat 9–4 &middot; Sun 11–1
-        </span>
+  <!-- 1. Top Utility Strip (Desktop) -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span><span class="topbar-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5.0 Stars &middot; 46 Google Reviews</span>
+        <span>&middot;</span>
+        <span>189 Park Rd, Keynsham BS31 1AT</span>
       </div>
-      <div class="flex items-center gap-4">
-        <span class="inline-flex items-center gap-1 font-medium text-gold">
-          &#9733;&#9733;&#9733;&#9733;&#9733; 5.0 (46 Google Reviews)
-        </span>
-        <a href="https://www.facebook.com/JBABuilding/" target="_blank" rel="noopener" class="hover:text-gold transition">Facebook</a>
+      <div class="topbar-right">
+        <span>Mon&ndash;Fri 7:30 am &ndash; 7:30 pm</span>
+        <span>&middot;</span>
+        <a href="https://www.facebook.com/JBABuilding/" target="_blank" rel="noopener">Facebook</a>
       </div>
     </div>
   </div>
 
-  <!-- Sticky Header -->
-  <header class="sticky top-0 z-40 bg-plaster/95 backdrop-blur-md border-b border-stoneBorder/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 md:h-20 flex items-center justify-between gap-3">
-      <a href="#top" class="flex items-center gap-3 min-w-0 shrink-0">
-        <img src="assets/logo.jpg" alt="JBA Building &amp; Plastering Logo" class="w-10 h-10 md:w-12 md:h-12 rounded-full object-cover ring-2 ring-gold/60 shrink-0 bg-charcoal" />
-        <div class="leading-tight min-w-0">
-          <span class="font-display font-bold text-base md:text-lg text-charcoal block truncate">JBA Building &amp; Plastering</span>
-          <span class="text-[11px] md:text-xs text-charcoal/65 block truncate">Keynsham &middot; Bristol &middot; Bath</span>
-        </div>
+  <!-- 2. Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <img src="assets/logo.jpg" alt="JBA Building &amp; Plastering Logo" />
+        <span>
+          <span class="brand-name">JBA Building &amp; Plastering</span>
+          <span class="brand-sub">Keynsham &middot; Bristol &middot; Bath</span>
+        </span>
       </a>
 
-      <!-- Desktop Nav -->
-      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-charcoal/80">
-        <a href="#services" class="hover:text-goldDeep transition">Services</a>
-        <a href="#work" class="hover:text-goldDeep transition">Recent Work</a>
-        <a href="#reviews" class="hover:text-goldDeep transition">Reviews</a>
-        <a href="#quote" class="hover:text-goldDeep transition">Free Quote</a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#about">About</a>
+        <a href="#faqs">FAQs</a>
+        <a href="#contact">Contact</a>
       </nav>
 
-      <!-- Header Actions -->
-      <div class="flex items-center gap-2 shrink-0">
-        <a href="tel:07710548918" class="hidden sm:inline-flex items-center gap-2 rounded-full bg-charcoal text-white px-4 py-2.5 text-sm font-semibold hover:bg-charcoalSoft transition shadow-sm whitespace-nowrap">
-          <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-          07710 548918
-        </a>
-        <a href="tel:07710548918" aria-label="Call Jack" class="sm:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-charcoal text-gold shadow-sm">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-        </a>
-        <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-stoneBorder bg-white text-charcoal hover:bg-stoneSoft transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <div class="header-actions">
+        <a href="tel:07710548918" class="btn btn-gold">Call 07710 548918</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
+          </svg>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Dropdown Nav -->
-    <div id="mobile-menu" class="hidden lg:hidden border-t border-stoneBorder bg-plaster px-4 py-3 space-y-1 shadow-lg">
-      <a href="#services" class="block px-3 py-2.5 rounded-xl font-medium text-charcoal hover:bg-stoneSoft">Services</a>
-      <a href="#work" class="block px-3 py-2.5 rounded-xl font-medium text-charcoal hover:bg-stoneSoft">Recent Work</a>
-      <a href="#reviews" class="block px-3 py-2.5 rounded-xl font-medium text-charcoal hover:bg-stoneSoft">Google Reviews (5.0&#9733;)</a>
-      <a href="#about" class="block px-3 py-2.5 rounded-xl font-medium text-charcoal hover:bg-stoneSoft">About &amp; Hours</a>
-      <a href="#quote" class="block px-3 py-2.5 rounded-xl font-semibold text-goldDeep hover:bg-goldLight/60">Request a Free Quote</a>
-    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+      <a href="#services">Services</a>
+      <a href="#reviews">Reviews (5.0&#9733;)</a>
+      <a href="#about">About Jack &amp; Hours</a>
+      <a href="#faqs">FAQs</a>
+      <a href="#contact">Get a Free Quote</a>
+      <a href="tel:07710548918">Call 07710 548918</a>
+    </nav>
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
-    <section class="relative overflow-hidden hero-pattern pt-8 pb-12 md:pt-14 md:pb-20">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        <!-- Hero Copy -->
-        <div class="lg:col-span-7 min-w-0">
-          <div class="inline-flex flex-wrap items-center gap-2 rounded-full bg-white border border-stoneBorder px-3.5 py-1.5 text-xs sm:text-sm font-medium text-charcoal shadow-xs mb-5">
-            <span class="text-gold tracking-tight font-bold">5.0 &#9733;</span>
-            <span class="text-stoneBorder">&bull;</span>
-            <span>46 Google Reviews</span>
-            <span class="hidden sm:inline text-stoneBorder">&bull;</span>
-            <span class="hidden sm:inline text-charcoal/70">Keynsham, Bristol &amp; Bath</span>
-          </div>
-
-          <h1 class="font-display font-extrabold text-[2.15rem] sm:text-5xl lg:text-[3.4rem] leading-[1.08] tracking-tight text-charcoal mb-5">
-            Glass-Smooth Plastering &amp; Quality Building in <span class="text-goldDeep">Keynsham</span>.
-          </h1>
-
-          <p class="text-base sm:text-lg text-charcoal/75 leading-relaxed max-w-xl mb-7">
-            Over 8 years of trusted plastering, Venetian plastering, exterior rendering, extensions and renovations across Keynsham, Bristol and Bath &mdash; finished to the highest standard and left spotless every day.
-          </p>
-
-          <!-- Primary CTAs -->
-          <div class="flex flex-col sm:flex-row gap-3 sm:items-center mb-6">
-            <a href="https://wa.me/447710548918?text=Hi%20Jack%2C%20I%20found%20JBA%20Building%20%26%20Plastering%20online%20and%20would%20like%20a%20quote." target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2.5 rounded-xl bg-charcoal text-white font-semibold px-6 py-3.5 text-sm sm:text-base hover:bg-charcoalSoft transition shadow-card w-full sm:w-auto">
-              <svg class="w-5 h-5 text-[#25D366] shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.67-1.42 1.29-1.97 1.37-.5.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.18-.31.4-.44.54-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.08.13.08.73-.16 1.4z"/></svg>
-              WhatsApp Jack for a Free Quote
-            </a>
-            <a href="tel:07710548918" class="inline-flex items-center justify-center gap-2 rounded-xl bg-white border border-stoneBorder text-charcoal font-semibold px-6 py-3.5 text-sm sm:text-base hover:bg-stoneSoft transition w-full sm:w-auto">
-              <svg class="w-4 h-4 text-goldDeep shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-              Call 07710 548918
-            </a>
-          </div>
-
-          <!-- Micro-reassurance -->
-          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-charcoal/70">
-            <span class="inline-flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-goldDeep" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-              No-obligation quotes
-            </span>
-            <span class="inline-flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-goldDeep" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-              Tidy &amp; cleaned up daily
-            </span>
-            <span class="inline-flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-goldDeep" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-              Family-run local trade
-            </span>
-          </div>
+    <!-- 3. Full-Bleed Hero Banner -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>
+          Quality Plastering &amp; Building
+          <span>Across Keynsham, Bristol &amp; Bath</span>
+        </h1>
+        <p class="hero-text">
+          Over 8 years of trusted plastering, Venetian plastering, exterior rendering, extensions and home renovations. Straightforward pricing, tidy work and a smooth finish you can paint straight onto.
+        </p>
+        <div class="hero-buttons">
+          <a href="#contact" class="btn btn-gold">Get Your Free Quote</a>
+          <a href="https://wa.me/447710548918?text=Hi%20Jack%2C%20I%20found%20JBA%20Building%20%26%20Plastering%20online%20and%20would%20like%20a%20quote." target="_blank" rel="noopener" class="btn btn-outline-white">WhatsApp Jack &middot; 07710 548918</a>
         </div>
+        <p class="hero-trust">
+          <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5 Star Rated on Google and Facebook
+        </p>
+      </div>
+    </section>
 
-        <!-- Hero Visual Card -->
-        <div class="lg:col-span-5">
-          <div class="relative rounded-3xl overflow-hidden shadow-lift border border-stoneBorder bg-charcoal aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5] max-h-[520px] w-full">
-            <img src="assets/vaulted-loft.jpg" alt="Vaulted oak-beam loft conversion freshly plastered by JBA Building &amp; Plastering" class="w-full h-full object-cover object-center" />
-            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/15 to-transparent"></div>
-            <div class="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-charcoal/80 backdrop-blur-sm border border-gold/40 px-3 py-1 text-xs font-medium text-white">
-              <span class="w-2 h-2 rounded-full bg-gold"></span>
-              Recent Loft &amp; Plastering Project &middot; BS31
-            </div>
-            <div class="absolute bottom-4 left-4 right-4 text-white">
-              <p class="font-display font-bold text-lg sm:text-xl leading-snug">Vaulted Oak-Beam Loft Finish</p>
-              <p class="text-xs sm:text-sm text-white/80 mt-0.5">Full skim &amp; gable wall plastering around exposed timber trusses</p>
-            </div>
+    <!-- 4. 4-Box Trust Row on Black -->
+    <section class="trust-section" aria-label="Why choose JBA Building &amp; Plastering">
+      <div class="container">
+        <div class="trust-grid">
+          <div class="trust-box featured">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" />
+            </svg>
+            <h3>5.0&#9733; Local Reputation</h3>
+            <p>46 all-five-star Google reviews and 100% recommended by local customers on Facebook.</p>
+          </div>
+
+          <div class="trust-box">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.7 6.3a4 4 0 00-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 005.4-5.4l-2.3 2.3-2-2 2.3-2.3z" />
+            </svg>
+            <h3>8+ Years Family Trade</h3>
+            <p>Jack and his family team bring hands-on plastering and building skill to every room.</p>
+          </div>
+
+          <div class="trust-box">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 12l2 2 4-4" />
+              <circle cx="12" cy="12" r="9" />
+            </svg>
+            <h3>Spotless Every Day</h3>
+            <p>Floors and furniture sheeted up, and everything swept and cleared before leaving.</p>
+          </div>
+
+          <div class="trust-box">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1118 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <h3>Free Local Quotes</h3>
+            <p>Clear, competitive prices across Keynsham, Bristol, Bath and nearby villages.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Trust Metrics Strip -->
-    <section class="bg-charcoal text-white border-y border-white/10">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-7 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-        <div>
-          <p class="font-display font-bold text-2xl sm:text-3xl text-gold">5.0 &#9733;</p>
-          <p class="text-xs sm:text-sm text-white/75 mt-1">46 All-5-Star Google Reviews</p>
-        </div>
-        <div>
-          <p class="font-display font-bold text-2xl sm:text-3xl text-white">8+ Years</p>
-          <p class="text-xs sm:text-sm text-white/75 mt-1">Established Family Trade</p>
-        </div>
-        <div>
-          <p class="font-display font-bold text-2xl sm:text-3xl text-white">Spotless</p>
-          <p class="text-xs sm:text-sm text-white/75 mt-1">Cleaned Up Every Day</p>
-        </div>
-        <div>
-          <p class="font-display font-bold text-2xl sm:text-3xl text-gold">Free Quotes</p>
-          <p class="text-xs sm:text-sm text-white/75 mt-1">Keynsham, Bristol &amp; Bath</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Services Section -->
-    <section id="services" class="py-14 md:py-20 bg-plaster">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="max-w-2xl mb-10 md:mb-12">
-          <span class="text-xs font-bold uppercase tracking-widest text-goldDeep">What Jack Covers</span>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl text-charcoal mt-2">Plastering &amp; Building Services</h2>
-          <p class="text-charcoal/70 mt-3 text-sm sm:text-base leading-relaxed">
-            From a single room skim or covering an outdated Artex ceiling to full extensions, rendering and loft renovations &mdash; completed with real attention to detail.
-          </p>
-        </div>
-
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <!-- Service 1 -->
-          <article class="rounded-2xl bg-white border border-stoneBorder p-6 shadow-card hover:shadow-lift hover:border-gold/60 transition">
-            <div class="w-11 h-11 rounded-xl bg-goldLight text-goldDeep flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l6-6m0 0l4 4m-4-4l4-4m4 12H4a2 2 0 01-2-2V6a2 2 0 012-2h16a2 2 0 012 2v12a2 2 0 01-2 2z"/></svg>
-            </div>
-            <h3 class="font-display font-bold text-xl text-charcoal">Plastering &amp; Skimming</h3>
-            <p class="text-sm text-charcoal/70 leading-relaxed mt-2">
-              Full room replastering, Artex ceiling cover-ups, boarding, squared-off beaded window reveals and bespoke media walls left smooth like glass.
-            </p>
-          </article>
-
-          <!-- Service 2 -->
-          <article class="rounded-2xl bg-white border border-stoneBorder p-6 shadow-card hover:shadow-lift hover:border-gold/60 transition">
-            <div class="w-11 h-11 rounded-xl bg-goldLight text-goldDeep flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
-            </div>
-            <h3 class="font-display font-bold text-xl text-charcoal">Venetian Plastering</h3>
-            <p class="text-sm text-charcoal/70 leading-relaxed mt-2">
-              Bespoke polished plaster feature walls and decorative interior finishes tailored to elevate living rooms, hallways and modern spaces.
-            </p>
-          </article>
-
-          <!-- Service 3 -->
-          <article class="rounded-2xl bg-white border border-stoneBorder p-6 shadow-card hover:shadow-lift hover:border-gold/60 transition">
-            <div class="w-11 h-11 rounded-xl bg-goldLight text-goldDeep flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-            </div>
-            <h3 class="font-display font-bold text-xl text-charcoal">Exterior Rendering</h3>
-            <p class="text-sm text-charcoal/70 leading-relaxed mt-2">
-              Crisp, weather-resistant modern rendering for exterior walls, extensions and chimney stacks to protect and refresh your property.
-            </p>
-          </article>
-
-          <!-- Service 4 -->
-          <article class="rounded-2xl bg-white border border-stoneBorder p-6 shadow-card hover:shadow-lift hover:border-gold/60 transition">
-            <div class="w-11 h-11 rounded-xl bg-goldLight text-goldDeep flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
-            </div>
-            <h3 class="font-display font-bold text-xl text-charcoal">Extensions &amp; New Builds</h3>
-            <p class="text-sm text-charcoal/70 leading-relaxed mt-2">
-              Home extensions including vaulted ceilings, structural knock-throughs, steel beam installations, brickwork and complete new builds.
-            </p>
-          </article>
-
-          <!-- Service 5 -->
-          <article class="rounded-2xl bg-white border border-stoneBorder p-6 shadow-card hover:shadow-lift hover:border-gold/60 transition">
-            <div class="w-11 h-11 rounded-xl bg-goldLight text-goldDeep flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/></svg>
-            </div>
-            <h3 class="font-display font-bold text-xl text-charcoal">Loft Conversions &amp; Renovations</h3>
-            <p class="text-sm text-charcoal/70 leading-relaxed mt-2">
-              Careful restoration of older and period homes with uneven walls, tricky angles, loft plastering and full hallway/landing refurbishments.
-            </p>
-          </article>
-
-          <!-- Service 6 -->
-          <article class="rounded-2xl bg-white border border-stoneBorder p-6 shadow-card hover:shadow-lift hover:border-gold/60 transition">
-            <div class="w-11 h-11 rounded-xl bg-goldLight text-goldDeep flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
-            </div>
-            <h3 class="font-display font-bold text-xl text-charcoal">Decorating &amp; Maintenance</h3>
-            <p class="text-sm text-charcoal/70 leading-relaxed mt-2">
-              Clean interior painting and decorating once fresh plaster cures, plus reliable general property maintenance to finish jobs properly.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Recent Work Gallery -->
-    <section id="work" class="py-14 md:py-20 bg-stoneSoft border-y border-stoneBorder">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-          <div class="max-w-2xl">
-            <span class="text-xs font-bold uppercase tracking-widest text-goldDeep">Real Local Projects</span>
-            <h2 class="font-display font-bold text-3xl sm:text-4xl text-charcoal mt-2">Recent Work</h2>
-            <p class="text-charcoal/70 mt-2 text-sm sm:text-base">
-              Genuine photos from JBA Building &amp; Plastering jobs across Keynsham, Bristol and Bath. Tap any photo to enlarge.
-            </p>
+    <!-- 5. Verified Customer Reviews on Dark -->
+    <section class="reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-head-center">
+          <h2>Verified Customer Reviews For JBA Building &amp; Plastering</h2>
+          <div class="reviews-meta">
+            <span><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>5.0</strong> from 46 Google Reviews</span>
+            <span>&middot;</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=JBA+Building+%26+Plastering+Keynsham+BS31+1AT" target="_blank" rel="noopener">Read all 46 reviews on Google &#8599;</a>
           </div>
-          <a href="https://www.facebook.com/JBABuilding/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm font-semibold text-charcoal hover:text-goldDeep transition shrink-0">
-            See more updates on Facebook
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-          </a>
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <!-- Photo 1 -->
-          <button type="button" data-lightbox-src="assets/vaulted-loft.jpg" data-lightbox-title="Vaulted Oak-Beam Loft Conversion" data-lightbox-desc="Freshly skimmed gable wall around exposed timber trusses and rafters." class="group text-left rounded-2xl overflow-hidden bg-white border border-stoneBorder shadow-card hover:shadow-lift transition flex flex-col">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-charcoal/10">
-              <img src="assets/vaulted-loft.jpg" alt="Vaulted oak-beam loft conversion plastering" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            </div>
-            <div class="p-4">
-              <h3 class="font-display font-bold text-base text-charcoal">Vaulted Oak-Beam Loft</h3>
-              <p class="text-xs sm:text-sm text-charcoal/65 mt-1">Freshly skimmed gable wall and exposed timber trusses</p>
-            </div>
-          </button>
-
-          <!-- Photo 2 -->
-          <button type="button" data-lightbox-src="assets/bedroom-skim.jpg" data-lightbox-title="Bedroom Replaster &amp; Window Reveals" data-lightbox-desc="Super-smooth skim coat finish with crisp beaded window reveals ready for painting." class="group text-left rounded-2xl overflow-hidden bg-white border border-stoneBorder shadow-card hover:shadow-lift transition flex flex-col">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-charcoal/10">
-              <img src="assets/bedroom-skim.jpg" alt="Freshly plastered bedroom with beaded window reveals" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            </div>
-            <div class="p-4">
-              <h3 class="font-display font-bold text-base text-charcoal">Bedroom Skim &amp; Reveals</h3>
-              <p class="text-xs sm:text-sm text-charcoal/65 mt-1">Crisp beaded window reveals and glass-smooth finish</p>
-            </div>
-          </button>
-
-          <!-- Photo 3 -->
-          <button type="button" data-lightbox-src="assets/open-plan.jpg" data-lightbox-title="Modern Open-Plan Extension" data-lightbox-desc="Cleanly plastered walls and ceiling with recessed LED spotlights in a modern extension." class="group text-left rounded-2xl overflow-hidden bg-white border border-stoneBorder shadow-card hover:shadow-lift transition flex flex-col">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-charcoal/10">
-              <img src="assets/open-plan.jpg" alt="Modern open-plan extension plastered ceiling and walls" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            </div>
-            <div class="p-4">
-              <h3 class="font-display font-bold text-base text-charcoal">Open-Plan Extension Finish</h3>
-              <p class="text-xs sm:text-sm text-charcoal/65 mt-1">Smooth walls and ceiling ready for spotlights &amp; flooring</p>
-            </div>
-          </button>
-
-          <!-- Photo 4 -->
-          <button type="button" data-lightbox-src="assets/exterior-render.jpg" data-lightbox-title="Smooth Exterior Rendering" data-lightbox-desc="Clean modern grey exterior render finish giving sharp kerb appeal and weather protection." class="group text-left rounded-2xl overflow-hidden bg-white border border-stoneBorder shadow-card hover:shadow-lift transition flex flex-col">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-charcoal/10">
-              <img src="assets/exterior-render.jpg" alt="Smooth grey exterior rendering on house extension" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            </div>
-            <div class="p-4">
-              <h3 class="font-display font-bold text-base text-charcoal">Exterior Wall Rendering</h3>
-              <p class="text-xs sm:text-sm text-charcoal/65 mt-1">Smooth modern grey render on exterior wall &amp; extension</p>
-            </div>
-          </button>
-
-          <!-- Photo 5 -->
-          <button type="button" data-lightbox-src="assets/structural-build.jpg" data-lightbox-title="Structural Building &amp; Knock-Through" data-lightbox-desc="Exposed joists, steel beam support and brickwork completed during a home extension." class="group text-left rounded-2xl overflow-hidden bg-white border border-stoneBorder shadow-card hover:shadow-lift transition flex flex-col">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-charcoal/10">
-              <img src="assets/structural-build.jpg" alt="Structural building knock-through with steel beam" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            </div>
-            <div class="p-4">
-              <h3 class="font-display font-bold text-base text-charcoal">Structural Knock-Through</h3>
-              <p class="text-xs sm:text-sm text-charcoal/65 mt-1">Steel beam, brickwork &amp; extension building in progress</p>
-            </div>
-          </button>
-
-          <!-- Photo 6 -->
-          <button type="button" data-lightbox-src="assets/chimney-breast.jpg" data-lightbox-title="Chimney Breast Replaster" data-lightbox-desc="Freshly skimmed chimney breast tied neatly into white ceiling coving." class="group text-left rounded-2xl overflow-hidden bg-white border border-stoneBorder shadow-card hover:shadow-lift transition flex flex-col">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-charcoal/10">
-              <img src="assets/chimney-breast.jpg" alt="Freshly skimmed chimney breast plaster finish" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            </div>
-            <div class="p-4">
-              <h3 class="font-display font-bold text-base text-charcoal">Chimney Breast Skim</h3>
-              <p class="text-xs sm:text-sm text-charcoal/65 mt-1">Seamless living room skim neatly finished to coving</p>
-            </div>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive Quote Builder + Postcode Coverage Checker -->
-    <section id="quote" class="py-14 md:py-20 bg-plaster">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-start">
-        <!-- Quote Builder Form -->
-        <div class="lg:col-span-7 rounded-3xl bg-white border border-stoneBorder p-6 sm:p-8 shadow-card">
-          <span class="text-xs font-bold uppercase tracking-widest text-goldDeep">Direct to Jack &middot; Fast Reply</span>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-charcoal mt-1.5">Request a Free Quote on WhatsApp</h2>
-          <p class="text-sm text-charcoal/70 mt-2">
-            Tell Jack briefly what you need and tap below &mdash; it opens a ready-to-send WhatsApp message straight to <strong class="text-charcoal">07710 548918</strong>.
-          </p>
-
-          <form id="wa-quote-form" class="mt-6 space-y-4">
-            <div class="grid sm:grid-cols-2 gap-4">
-              <div>
-                <label for="service-select" class="block text-xs font-semibold uppercase tracking-wide text-charcoal/75 mb-1.5">Type of work</label>
-                <select id="service-select" class="w-full rounded-xl border border-stoneBorder bg-plaster/60 px-3.5 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold">
-                  <option value="Plastering & Skimming">Plastering &amp; Skimming</option>
-                  <option value="Artex Ceiling Cover-Up">Artex Ceiling Cover-Up</option>
-                  <option value="Venetian Plastering">Venetian Plastering</option>
-                  <option value="Exterior Rendering">Exterior Rendering</option>
-                  <option value="Extension / New Build">Extension / New Build</option>
-                  <option value="Loft Conversion / Renovation">Loft Conversion / Renovation</option>
-                  <option value="Decorating & Property Maintenance">Decorating &amp; Maintenance</option>
-                  <option value="Other / Not Sure Yet">Other / Not Sure Yet</option>
-                </select>
-              </div>
-              <div>
-                <label for="quote-area" class="block text-xs font-semibold uppercase tracking-wide text-charcoal/75 mb-1.5">Postcode or town</label>
-                <input id="quote-area" type="text" placeholder="e.g. Keynsham BS31" class="w-full rounded-xl border border-stoneBorder bg-plaster/60 px-3.5 py-3 text-sm text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold" />
-              </div>
-            </div>
+        <div class="reviews-grid">
+          <article class="review-card">
             <div>
-              <label for="quote-details" class="block text-xs font-semibold uppercase tracking-wide text-charcoal/75 mb-1.5">Brief job details</label>
-              <textarea id="quote-details" rows="3" placeholder="e.g. Looking to get our spare bedroom ceiling and 4 walls skimmed before carpet fitting next month." class="w-full rounded-xl border border-stoneBorder bg-plaster/60 px-3.5 py-3 text-sm text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold resize-none"></textarea>
+              <div class="review-top">
+                <span class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                <svg class="google-g" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.68-.22-2.48H12v4.69h6.45c-.28 1.5-1.13 2.77-2.4 3.62v3.01h3.89c2.28-2.1 3.56-5.2 3.56-8.84z"/>
+                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.89l-3.89-3.01c-1.07.72-2.44 1.15-4.05 1.15-3.11 0-5.75-2.1-6.69-4.93H1.3v3.1C3.28 21.35 7.33 24 12 24z"/>
+                  <path fill="#FBBC05" d="M5.31 14.32A7.21 7.21 0 014.94 12c0-.81.14-1.59.37-2.32v-3.1H1.3A12 12 0 000 12c0 1.94.46 3.77 1.3 5.42l4.01-3.1z"/>
+                  <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.6 4.58 1.79l3.44-3.44C17.95 1.18 15.24 0 12 0 7.33 0 3.28 2.65 1.3 6.58l4.01 3.1C6.25 6.85 8.89 4.75 12 4.75z"/>
+                </svg>
+              </div>
+              <p class="review-quote">&ldquo;Jack went above and beyond to help us with some urgent plastering and painting work when we were really up against the clock. Friendly, professional and incredibly helpful throughout. His pricing was very competitive, and the standard of work was exceptional.&rdquo;</p>
             </div>
-            <div class="flex flex-col sm:flex-row gap-3 pt-1">
-              <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-charcoal text-white font-semibold px-6 py-3.5 text-sm sm:text-base hover:bg-charcoalSoft transition shadow-sm flex-1">
-                <svg class="w-5 h-5 text-[#25D366] shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.67-1.42 1.29-1.97 1.37-.5.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.18-.31.4-.44.54-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.08.13.08.73-.16 1.4z"/></svg>
-                Send Quote via WhatsApp
-              </button>
-              <a href="tel:07710548918" class="inline-flex items-center justify-center gap-2 rounded-xl border border-stoneBorder bg-plaster text-charcoal font-semibold px-5 py-3.5 text-sm sm:text-base hover:bg-stoneSoft transition">
-                Or Call Jack
-              </a>
+            <div class="review-author">
+              <span class="review-avatar" aria-hidden="true">H</span>
+              <div>
+                <span class="review-name">H</span>
+                <span class="review-time">1 week ago &middot; Google Review</span>
+              </div>
             </div>
-            <p class="text-xs text-charcoal/55">Prefer a quick chat? Call 07710 548918 directly &mdash; Monday to Friday, 7:30 am to 7:30 pm.</p>
-          </form>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="review-top">
+                <span class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                <svg class="google-g" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.68-.22-2.48H12v4.69h6.45c-.28 1.5-1.13 2.77-2.4 3.62v3.01h3.89c2.28-2.1 3.56-5.2 3.56-8.84z"/>
+                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.89l-3.89-3.01c-1.07.72-2.44 1.15-4.05 1.15-3.11 0-5.75-2.1-6.69-4.93H1.3v3.1C3.28 21.35 7.33 24 12 24z"/>
+                  <path fill="#FBBC05" d="M5.31 14.32A7.21 7.21 0 014.94 12c0-.81.14-1.59.37-2.32v-3.1H1.3A12 12 0 000 12c0 1.94.46 3.77 1.3 5.42l4.01-3.1z"/>
+                  <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.6 4.58 1.79l3.44-3.44C17.95 1.18 15.24 0 12 0 7.33 0 3.28 2.65 1.3 6.58l4.01 3.1C6.25 6.85 8.89 4.75 12 4.75z"/>
+                </svg>
+              </div>
+              <p class="review-quote">&ldquo;He beaded the windows and skimmed the walls immaculately, leaving the room virtually unrecognisable! The windows are now squared off perfectly and the walls are level and so perfectly smooth it feels like glass.&rdquo;</p>
+            </div>
+            <div class="review-author">
+              <span class="review-avatar" aria-hidden="true">JO</span>
+              <div>
+                <span class="review-name">James Oates</span>
+                <span class="review-time">1 year ago &middot; Google Review</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="review-top">
+                <span class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                <svg class="google-g" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.68-.22-2.48H12v4.69h6.45c-.28 1.5-1.13 2.77-2.4 3.62v3.01h3.89c2.28-2.1 3.56-5.2 3.56-8.84z"/>
+                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.89l-3.89-3.01c-1.07.72-2.44 1.15-4.05 1.15-3.11 0-5.75-2.1-6.69-4.93H1.3v3.1C3.28 21.35 7.33 24 12 24z"/>
+                  <path fill="#FBBC05" d="M5.31 14.32A7.21 7.21 0 014.94 12c0-.81.14-1.59.37-2.32v-3.1H1.3A12 12 0 000 12c0 1.94.46 3.77 1.3 5.42l4.01-3.1z"/>
+                  <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.6 4.58 1.79l3.44-3.44C17.95 1.18 15.24 0 12 0 7.33 0 3.28 2.65 1.3 6.58l4.01 3.1C6.25 6.85 8.89 4.75 12 4.75z"/>
+                </svg>
+              </div>
+              <p class="review-quote">&ldquo;Jack has just completed a great job plastering our bedroom. The ugly Artex ceiling has been skimmed over to leave a super-smooth finish&hellip; meticulous in his attention to detail, he cleared up at the end of each day and his work is of the highest standard.&rdquo;</p>
+            </div>
+            <div class="review-author">
+              <span class="review-avatar" aria-hidden="true">GL</span>
+              <div>
+                <span class="review-name">Gary Llewellyn</span>
+                <span class="review-time">3 years ago &middot; Google Review</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="review-top">
+                <span class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                <svg class="google-g" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.68-.22-2.48H12v4.69h6.45c-.28 1.5-1.13 2.77-2.4 3.62v3.01h3.89c2.28-2.1 3.56-5.2 3.56-8.84z"/>
+                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.89l-3.89-3.01c-1.07.72-2.44 1.15-4.05 1.15-3.11 0-5.75-2.1-6.69-4.93H1.3v3.1C3.28 21.35 7.33 24 12 24z"/>
+                  <path fill="#FBBC05" d="M5.31 14.32A7.21 7.21 0 014.94 12c0-.81.14-1.59.37-2.32v-3.1H1.3A12 12 0 000 12c0 1.94.46 3.77 1.3 5.42l4.01-3.1z"/>
+                  <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.6 4.58 1.79l3.44-3.44C17.95 1.18 15.24 0 12 0 7.33 0 3.28 2.65 1.3 6.58l4.01 3.1C6.25 6.85 8.89 4.75 12 4.75z"/>
+                </svg>
+              </div>
+              <p class="review-quote">&ldquo;Very happy with the plastering Jack did for us. The finish and attention to detail was amazing. Clear communication throughout the job and reliably turned up when he said he would. Very tidy and cleaned up after himself.&rdquo;</p>
+            </div>
+            <div class="review-author">
+              <span class="review-avatar" aria-hidden="true">TC</span>
+              <div>
+                <span class="review-name">Tim Cummins</span>
+                <span class="review-time">10 months ago &middot; Google Review</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="review-top">
+                <span class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                <svg class="google-g" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.68-.22-2.48H12v4.69h6.45c-.28 1.5-1.13 2.77-2.4 3.62v3.01h3.89c2.28-2.1 3.56-5.2 3.56-8.84z"/>
+                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.89l-3.89-3.01c-1.07.72-2.44 1.15-4.05 1.15-3.11 0-5.75-2.1-6.69-4.93H1.3v3.1C3.28 21.35 7.33 24 12 24z"/>
+                  <path fill="#FBBC05" d="M5.31 14.32A7.21 7.21 0 014.94 12c0-.81.14-1.59.37-2.32v-3.1H1.3A12 12 0 000 12c0 1.94.46 3.77 1.3 5.42l4.01-3.1z"/>
+                  <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.6 4.58 1.79l3.44-3.44C17.95 1.18 15.24 0 12 0 7.33 0 3.28 2.65 1.3 6.58l4.01 3.1C6.25 6.85 8.89 4.75 12 4.75z"/>
+                </svg>
+              </div>
+              <p class="review-quote">&ldquo;We are extremely pleased with the excellent job Jack has done on a challenging old house with very uneven walls. Jack works with pride, respect and commitment which shows in the high standard of his work.&rdquo;</p>
+            </div>
+            <div class="review-author">
+              <span class="review-avatar" aria-hidden="true">JR</span>
+              <div>
+                <span class="review-name">Jill Ridler</span>
+                <span class="review-time">8 months ago &middot; Google Review</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="review-top">
+                <span class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                <svg class="google-g" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.68-.22-2.48H12v4.69h6.45c-.28 1.5-1.13 2.77-2.4 3.62v3.01h3.89c2.28-2.1 3.56-5.2 3.56-8.84z"/>
+                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.89l-3.89-3.01c-1.07.72-2.44 1.15-4.05 1.15-3.11 0-5.75-2.1-6.69-4.93H1.3v3.1C3.28 21.35 7.33 24 12 24z"/>
+                  <path fill="#FBBC05" d="M5.31 14.32A7.21 7.21 0 014.94 12c0-.81.14-1.59.37-2.32v-3.1H1.3A12 12 0 000 12c0 1.94.46 3.77 1.3 5.42l4.01-3.1z"/>
+                  <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.6 4.58 1.79l3.44-3.44C17.95 1.18 15.24 0 12 0 7.33 0 3.28 2.65 1.3 6.58l4.01 3.1C6.25 6.85 8.89 4.75 12 4.75z"/>
+                </svg>
+              </div>
+              <p class="review-quote">&ldquo;He recently, along with his Dad Steve (a master builder who has clearly passed on his knowledge) built our extension to an extremely high standard. Vaulted ceilings&hellip; courteous, very tidy and an extremely hard worker at a fair price.&rdquo;</p>
+            </div>
+            <div class="review-author">
+              <span class="review-avatar" aria-hidden="true">TF</span>
+              <div>
+                <span class="review-name">Toby Farrow</span>
+                <span class="review-time">8 years ago &middot; Google Review</span>
+              </div>
+            </div>
+          </article>
         </div>
 
-        <!-- Postcode Coverage Checker -->
-        <div class="lg:col-span-5 rounded-3xl bg-charcoal text-white p-6 sm:p-8 shadow-lift border border-white/10">
-          <span class="text-xs font-bold uppercase tracking-widest text-gold">Local Coverage</span>
-          <h3 class="font-display font-bold text-2xl mt-1.5">Do We Cover Your Postcode?</h3>
-          <p class="text-sm text-white/75 mt-2">
-            Based in Keynsham (BS31) and working across Bristol, Bath and surrounding villages. Enter your postcode below to check.
-          </p>
-
-          <form id="postcode-form" class="mt-5 flex gap-2">
-            <input id="postcode-input" type="text" placeholder="e.g. BS31, BA2, BS14" class="flex-1 min-w-0 rounded-xl bg-white/10 border border-white/20 px-4 py-3 text-sm text-white placeholder:text-white/45 uppercase focus:outline-none focus:ring-2 focus:ring-gold" />
-            <button type="submit" class="rounded-xl gold-gradient text-charcoal font-bold px-5 py-3 text-sm hover:opacity-95 transition shrink-0">
-              Check
-            </button>
-          </form>
-
-          <div id="postcode-result" class="hidden mt-4 rounded-xl px-4 py-3 text-sm font-medium"></div>
-
-          <div class="mt-6 pt-5 border-t border-white/10">
-            <p class="text-xs uppercase tracking-wider text-white/55 font-semibold mb-3">Regular Areas Covered</p>
-            <div class="flex flex-wrap gap-2 text-xs">
-              <span class="px-3 py-1.5 rounded-full bg-white/10 text-white/90">Keynsham (BS31)</span>
-              <span class="px-3 py-1.5 rounded-full bg-white/10 text-white/90">Saltford</span>
-              <span class="px-3 py-1.5 rounded-full bg-white/10 text-white/90">Bath (BA1 / BA2)</span>
-              <span class="px-3 py-1.5 rounded-full bg-white/10 text-white/90">Brislington &amp; Stockwood</span>
-              <span class="px-3 py-1.5 rounded-full bg-white/10 text-white/90">Longwell Green (BS30)</span>
-              <span class="px-3 py-1.5 rounded-full bg-white/10 text-white/90">Chew Valley (BS39 / BS40)</span>
-              <span class="px-3 py-1.5 rounded-full bg-white/10 text-white/90">Bristol (BS1&ndash;BS16)</span>
-            </div>
-          </div>
+        <div class="reviews-cta">
+          <a href="#contact" class="btn btn-gold">Book A Free Quote</a>
         </div>
       </div>
     </section>
 
-    <!-- Verified Google Reviews -->
-    <section id="reviews" class="py-14 md:py-20 bg-stoneSoft border-y border-stoneBorder">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+    <!-- 6. Photo-Backed Services Grid on Soft Warm Grey -->
+    <section class="services-section" id="services">
+      <div class="container">
+        <div class="section-head-center">
+          <h2>Our Plastering &amp; Building Services</h2>
+          <p>Genuine photos from JBA Building &amp; Plastering jobs across Keynsham, Bristol and Bath. Click any photo to enlarge.</p>
+        </div>
+
+        <div class="services-grid">
+          <button type="button" class="service-tile" data-src="assets/bedroom-skim.jpg" data-title="Plastering &amp; Skimming" data-desc="Full room replastering, Artex cover-ups, beaded window reveals and glass-smooth skim coats.">
+            <img src="assets/bedroom-skim.jpg" alt="Freshly plastered bedroom with crisp window reveals" />
+            <span class="service-tile-hint">View</span>
+            <div class="service-tile-content">
+              <h3>Plastering &amp; Skimming</h3>
+              <p>Full room replastering, Artex cover-ups, beaded window reveals and glass-smooth skim coats.</p>
+            </div>
+          </button>
+
+          <button type="button" class="service-tile" data-src="assets/exterior-render.jpg" data-title="Exterior Rendering" data-desc="Crisp, weather-resistant modern rendering for house exteriors, extensions and chimneys.">
+            <img src="assets/exterior-render.jpg" alt="Smooth grey exterior rendering on house extension" />
+            <span class="service-tile-hint">View</span>
+            <div class="service-tile-content">
+              <h3>Exterior Rendering</h3>
+              <p>Crisp, weather-resistant modern rendering for house exteriors, extensions and chimneys.</p>
+            </div>
+          </button>
+
+          <button type="button" class="service-tile" data-src="assets/open-plan.jpg" data-title="Extensions &amp; Open-Plan Finishes" data-desc="Cleanly plastered walls and ceilings ready for spotlights, flooring and decorating.">
+            <img src="assets/open-plan.jpg" alt="Modern open-plan extension plastered walls and ceiling" />
+            <span class="service-tile-hint">View</span>
+            <div class="service-tile-content">
+              <h3>Extensions &amp; Open-Plan Finishes</h3>
+              <p>Cleanly plastered walls and ceilings ready for spotlights, flooring and decorating.</p>
+            </div>
+          </button>
+
+          <button type="button" class="service-tile" data-src="assets/structural-build.jpg" data-title="Structural Building &amp; Knock-Throughs" data-desc="Steel beams, brickwork, extensions and complete new-build work.">
+            <img src="assets/structural-build.jpg" alt="Structural building knock-through with steel beam and brickwork" />
+            <span class="service-tile-hint">View</span>
+            <div class="service-tile-content">
+              <h3>Structural Building &amp; Knock-Throughs</h3>
+              <p>Steel beams, brickwork, extensions and complete new-build work.</p>
+            </div>
+          </button>
+
+          <button type="button" class="service-tile" data-src="assets/vaulted-loft.jpg" data-title="Loft Conversions &amp; Period Homes" data-desc="Vaulted oak-beam ceilings, tricky angles and careful restoration of uneven older walls.">
+            <img src="assets/vaulted-loft.jpg" alt="Vaulted oak-beam loft conversion freshly plastered" />
+            <span class="service-tile-hint">View</span>
+            <div class="service-tile-content">
+              <h3>Loft Conversions &amp; Period Homes</h3>
+              <p>Vaulted oak-beam ceilings, tricky angles and careful restoration of uneven older walls.</p>
+            </div>
+          </button>
+
+          <button type="button" class="service-tile" data-src="assets/chimney-breast.jpg" data-title="Venetian Plaster, Feature Walls &amp; Decorating" data-desc="Chimney breasts, neat coving tie-ins, bespoke Venetian plaster and painting once dry.">
+            <img src="assets/chimney-breast.jpg" alt="Freshly skimmed chimney breast neatly finished to coving" />
+            <span class="service-tile-hint">View</span>
+            <div class="service-tile-content">
+              <h3>Venetian Plaster, Feature Walls &amp; Decorating</h3>
+              <p>Chimney breasts, neat coving tie-ins, bespoke Venetian plaster and painting once dry.</p>
+            </div>
+          </button>
+        </div>
+
+        <p class="services-more">
+          <a href="https://www.facebook.com/JBABuilding/" target="_blank" rel="noopener">See more recent projects on Facebook &rarr;</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- 7. Edge-to-Edge 50/50 About Split -->
+    <section class="about-split" id="about">
+      <div class="about-copy">
+        <div class="about-brand-row">
+          <img src="assets/logo.jpg" alt="JBA Building &amp; Plastering Emblem" />
           <div>
-            <div class="inline-flex items-center gap-2 rounded-full bg-white border border-stoneBorder px-3.5 py-1 text-xs font-semibold text-charcoal mb-3">
-              <span class="text-gold tracking-tight">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-              5.0 Rating on Google &middot; 46 Reviews
-            </div>
-            <h2 class="font-display font-bold text-3xl sm:text-4xl text-charcoal">What Local Customers Say</h2>
-          </div>
-          <div class="flex flex-wrap gap-2.5">
-            <a href="https://www.google.com/maps/search/?api=1&query=JBA+Building+%26+Plastering+Keynsham+BS31+1AT" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-xl bg-white border border-stoneBorder px-4 py-2.5 text-sm font-semibold text-charcoal hover:border-gold transition">
-              Read all 46 Google Reviews
-              <svg class="w-4 h-4 text-goldDeep" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-            </a>
+            <span class="eyebrow">Local &amp; Family-Run</span>
+            <h2>A Note From Jack</h2>
           </div>
         </div>
 
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          <!-- Review 1 -->
-          <article class="rounded-2xl bg-white border border-stoneBorder p-6 shadow-card flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-gold text-sm tracking-tight">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-                <span class="text-xs text-charcoal/50">1 week ago</span>
-              </div>
-              <p class="text-sm text-charcoal/80 leading-relaxed">
-                &ldquo;Jack went above and beyond to help us with some urgent plastering and painting work when we were really up against the clock. Friendly, professional and incredibly helpful throughout. His pricing was very competitive, and the standard of work was exceptional.&rdquo;
-              </p>
-            </div>
-            <p class="font-display font-bold text-sm text-charcoal mt-4 pt-3 border-t border-stoneBorder/70">H &middot; <span class="font-body font-normal text-charcoal/55">Google Review</span></p>
-          </article>
+        <blockquote class="about-quote">
+          &ldquo;I&rsquo;m still out and about, taking on plastering, building, and Venetian plastering work. Whether you&rsquo;re a previous customer or getting in touch for the first time, if you have a job you&rsquo;d like me to take a look at or would like a quote, I&rsquo;m only a phone call away. Thanks as always for your continued support.&rdquo;
+          <cite>&mdash; Jack, JBA Building &amp; Plastering</cite>
+        </blockquote>
 
-          <!-- Review 2 -->
-          <article class="rounded-2xl bg-white border border-stoneBorder p-6 shadow-card flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-gold text-sm tracking-tight">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-                <span class="text-xs text-charcoal/50">1 year ago</span>
-              </div>
-              <p class="text-sm text-charcoal/80 leading-relaxed">
-                &ldquo;He beaded the windows and skimmed the walls immaculately, leaving the room virtually unrecognisable! The windows are now squared off perfectly and the walls are level and so perfectly smooth it feels like glass.&rdquo;
-              </p>
-            </div>
-            <p class="font-display font-bold text-sm text-charcoal mt-4 pt-3 border-t border-stoneBorder/70">James Oates &middot; <span class="font-body font-normal text-charcoal/55">Google Review</span></p>
-          </article>
+        <table class="hours-table" aria-label="Opening hours and address">
+          <tbody>
+            <tr>
+              <td>Monday &ndash; Friday</td>
+              <td>7:30 am &ndash; 7:30 pm</td>
+            </tr>
+            <tr>
+              <td>Saturday</td>
+              <td>9:00 am &ndash; 4:00 pm</td>
+            </tr>
+            <tr>
+              <td>Sunday</td>
+              <td>11:00 am &ndash; 1:00 pm</td>
+            </tr>
+            <tr>
+              <td>Address</td>
+              <td>189 Park Rd, Keynsham, BS31 1AT</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="about-photo">
+        <img src="assets/open-plan.jpg" alt="Smooth plastered open-plan room by JBA Building &amp; Plastering" />
+      </div>
+    </section>
 
-          <!-- Review 3 -->
-          <article class="rounded-2xl bg-white border border-stoneBorder p-6 shadow-card flex flex-col justify-between">
+    <!-- 8. Warm Sand-Gold Contact Block on White -->
+    <section class="contact-section" id="contact">
+      <div class="contact-box">
+        <form class="contact-form" id="quote-form">
+          <div class="form-row">
             <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-gold text-sm tracking-tight">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-                <span class="text-xs text-charcoal/50">3 years ago</span>
-              </div>
-              <p class="text-sm text-charcoal/80 leading-relaxed">
-                &ldquo;Jack has just completed a great job plastering our bedroom. The ugly Artex ceiling has been skimmed over to leave a super-smooth finish&hellip; meticulous in his attention to detail, he cleared up at the end of each day and his work is of the highest standard.&rdquo;
-              </p>
+              <label for="f-name">Your Name</label>
+              <input id="f-name" type="text" placeholder="e.g. Sarah" />
             </div>
-            <p class="font-display font-bold text-sm text-charcoal mt-4 pt-3 border-t border-stoneBorder/70">Gary Llewellyn &middot; <span class="font-body font-normal text-charcoal/55">Google Review</span></p>
-          </article>
+            <div>
+              <label for="f-postcode">Postcode / Town</label>
+              <input id="f-postcode" type="text" placeholder="e.g. Keynsham BS31" />
+            </div>
+          </div>
 
-          <!-- Review 4 -->
-          <article class="rounded-2xl bg-white border border-stoneBorder p-6 shadow-card flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-gold text-sm tracking-tight">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-                <span class="text-xs text-charcoal/50">10 months ago</span>
-              </div>
-              <p class="text-sm text-charcoal/80 leading-relaxed">
-                &ldquo;Very happy with the plastering Jack did for us. The finish and attention to detail was amazing. Clear communication throughout the job and reliably turned up when he said he would. Very tidy and cleaned up after himself.&rdquo;
-              </p>
-            </div>
-            <p class="font-display font-bold text-sm text-charcoal mt-4 pt-3 border-t border-stoneBorder/70">Tim Cummins &middot; <span class="font-body font-normal text-charcoal/55">Google Review</span></p>
-          </article>
+          <label for="f-service">Type of Work</label>
+          <select id="f-service">
+            <option value="Plastering & Skimming">Plastering &amp; Skimming</option>
+            <option value="Artex Ceiling Cover-Up">Artex Ceiling Cover-Up</option>
+            <option value="Venetian Plastering">Venetian Plastering</option>
+            <option value="Exterior Rendering">Exterior Rendering</option>
+            <option value="Extensions & New Builds">Extensions &amp; New Builds</option>
+            <option value="Loft Conversions & Period Homes">Loft Conversions &amp; Period Homes</option>
+            <option value="Decorating & Maintenance">Decorating &amp; Maintenance</option>
+            <option value="Other / Not Sure Yet">Other / Not Sure Yet</option>
+          </select>
 
-          <!-- Review 5 -->
-          <article class="rounded-2xl bg-white border border-stoneBorder p-6 shadow-card flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-gold text-sm tracking-tight">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-                <span class="text-xs text-charcoal/50">8 months ago</span>
-              </div>
-              <p class="text-sm text-charcoal/80 leading-relaxed">
-                &ldquo;We are extremely pleased with the excellent job Jack has done on a challenging old house with very uneven walls. Jack works with pride, respect and commitment which shows in the high standard of his work.&rdquo;
-              </p>
-            </div>
-            <p class="font-display font-bold text-sm text-charcoal mt-4 pt-3 border-t border-stoneBorder/70">Jill Ridler &middot; <span class="font-body font-normal text-charcoal/55">Google Review</span></p>
-          </article>
+          <label for="f-message">How can Jack help?</label>
+          <textarea id="f-message" placeholder="Briefly describe the room, ceiling or building work you need a quote for."></textarea>
 
-          <!-- Review 6 -->
-          <article class="rounded-2xl bg-white border border-stoneBorder p-6 shadow-card flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-gold text-sm tracking-tight">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-                <span class="text-xs text-charcoal/50">8 years ago</span>
-              </div>
-              <p class="text-sm text-charcoal/80 leading-relaxed">
-                &ldquo;He recently, along with his Dad Steve (a master builder who has clearly passed on his knowledge) built our extension to an extremely high standard. Vaulted ceilings&hellip; courteous, very tidy and an extremely hard worker at a fair price.&rdquo;
-              </p>
-            </div>
-            <p class="font-display font-bold text-sm text-charcoal mt-4 pt-3 border-t border-stoneBorder/70">Toby Farrow &middot; <span class="font-body font-normal text-charcoal/55">Google Review</span></p>
-          </article>
+          <button type="submit" class="btn btn-dark" style="width:100%;">Send Quote via WhatsApp</button>
+        </form>
+
+        <div class="contact-info">
+          <h2>Contact Your Local Keynsham Plasterer</h2>
+          <p>Fill in a few quick details and it will open a ready-to-send WhatsApp message straight to Jack. Prefer to speak on the phone? Call anytime during opening hours.</p>
+          <a href="tel:07710548918" class="btn btn-dark">Call 07710 548918</a>
+          <ul class="contact-details">
+            <li><strong>Phone / WhatsApp:</strong> <a href="tel:07710548918">07710 548918</a></li>
+            <li><strong>Address:</strong> 189 Park Rd, Keynsham, Bristol BS31 1AT</li>
+            <li><strong>Hours:</strong> Mon&ndash;Fri 7:30 am &ndash; 7:30 pm &middot; Sat 9&ndash;4 &middot; Sun 11&ndash;1</li>
+            <li><strong>Facebook:</strong> <a href="https://www.facebook.com/JBABuilding/" target="_blank" rel="noopener" style="text-decoration:underline;">facebook.com/JBABuilding</a></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- About Jack & Opening Hours -->
-    <section id="about" class="py-14 md:py-20 bg-plaster">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-12 gap-8 items-center">
-        <div class="md:col-span-7">
-          <div class="flex items-center gap-4 mb-5">
-            <img src="assets/logo.jpg" alt="JBA Building &amp; Plastering Emblem" class="w-16 h-16 rounded-full object-cover ring-2 ring-gold/60 bg-charcoal shrink-0" />
-            <div>
-              <span class="text-xs font-bold uppercase tracking-widest text-goldDeep">Local &amp; Family-Run</span>
-              <h2 class="font-display font-bold text-2xl sm:text-3xl text-charcoal">A Note From Jack</h2>
-            </div>
-          </div>
-
-          <blockquote class="rounded-2xl bg-white border border-stoneBorder border-l-4 border-l-gold p-6 text-charcoal/85 leading-relaxed text-sm sm:text-base shadow-card">
-            &ldquo;I&rsquo;m still out and about, taking on plastering, building, and Venetian plastering work. Whether you&rsquo;re a previous customer or getting in touch for the first time, if you have a job you&rsquo;d like me to take a look at or would like a quote, I&rsquo;m only a phone call away. Thanks as always for your continued support.&rdquo;
-            <footer class="mt-3 font-display font-bold text-sm text-charcoal">&mdash; Jack, JBA Building &amp; Plastering</footer>
-          </blockquote>
-
-          <div class="mt-6 flex flex-wrap gap-3">
-            <a href="https://www.facebook.com/JBABuilding/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-xl bg-white border border-stoneBorder px-4 py-2.5 text-sm font-semibold text-charcoal hover:border-gold transition">
-              Facebook Page (100% Recommend)
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=JBA+Building+%26+Plastering+Keynsham+BS31+1AT" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-xl bg-white border border-stoneBorder px-4 py-2.5 text-sm font-semibold text-charcoal hover:border-gold transition">
-              Google Maps Listing
-            </a>
-          </div>
+    <!-- 9. FAQs Accordion on Black -->
+    <section class="faq-section" id="faqs">
+      <div class="container">
+        <div class="section-head-center">
+          <h2>Keynsham Plastering &amp; Building FAQs</h2>
         </div>
 
-        <div class="md:col-span-5 rounded-3xl bg-white border border-stoneBorder p-6 sm:p-7 shadow-card">
-          <h3 class="font-display font-bold text-xl text-charcoal mb-4">Hours &amp; Contact</h3>
-          <dl class="space-y-3 text-sm">
-            <div class="flex justify-between gap-4 pb-2.5 border-b border-stoneBorder/70">
-              <dt class="text-charcoal/65">Monday &ndash; Friday</dt>
-              <dd class="font-semibold text-charcoal">7:30 am &ndash; 7:30 pm</dd>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>What areas do you cover?</summary>
+            <div class="faq-answer">
+              Jack is based in Keynsham (BS31) and regularly works across Saltford, Bristol (BS1&ndash;BS16), Bath (BA1 and BA2), Brislington, Stockwood, Longwell Green (BS30) and the Chew Valley (BS39 and BS40). If you&rsquo;re just outside these postcodes, give Jack a quick call or WhatsApp on 07710 548918 to check.
             </div>
-            <div class="flex justify-between gap-4 pb-2.5 border-b border-stoneBorder/70">
-              <dt class="text-charcoal/65">Saturday</dt>
-              <dd class="font-semibold text-charcoal">9:00 am &ndash; 4:00 pm</dd>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can you plaster over old Artex ceilings?</summary>
+            <div class="faq-answer">
+              Yes. Most textured or dated Artex ceilings can be bonded and skimmed straight over to leave a flat, smooth modern finish, without the dust and mess of scraping the whole ceiling back.
             </div>
-            <div class="flex justify-between gap-4 pb-2.5 border-b border-stoneBorder/70">
-              <dt class="text-charcoal/65">Sunday</dt>
-              <dd class="font-semibold text-charcoal">11:00 am &ndash; 1:00 pm</dd>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is plastering messy, and do you clean up afterwards?</summary>
+            <div class="faq-answer">
+              Floors, stairs and furniture are properly covered before work starts, and Jack sweeps up and clears away at the end of every day so your home is left tidy once the job is finished.
             </div>
-            <div class="flex justify-between gap-4 pb-2.5 border-b border-stoneBorder/70">
-              <dt class="text-charcoal/65">Phone / WhatsApp</dt>
-              <dd class="font-semibold"><a href="tel:07710548918" class="text-goldDeep hover:underline">07710 548918</a></dd>
+          </details>
+
+          <details class="faq-item">
+            <summary>How long does fresh plaster take to dry before painting?</summary>
+            <div class="faq-answer">
+              A standard skim coat normally takes around 3 to 5 days to dry completely in a normal room, turning from dark brown to a pale pink colour all over. Deeper base coats or damp weather can take a little longer. Once dry, use a mist coat before your normal emulsion.
             </div>
-            <div class="flex justify-between gap-4">
-              <dt class="text-charcoal/65 shrink-0">Address</dt>
-              <dd class="font-semibold text-charcoal text-right">189 Park Rd, Keynsham<br />Bristol BS31 1AT</dd>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do I arrange a free quote?</summary>
+            <div class="faq-answer">
+              Fill in the short form above to send Jack a WhatsApp message, or call 07710 548918 directly. Sending a quick photo or rough room size makes it even easier to arrange a time to view the job and give you a clear, no-obligation price.
             </div>
-          </dl>
+          </details>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="bg-charcoal text-white/75 pt-10 pb-8 border-t border-white/10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-white/10">
-        <div class="flex items-center gap-3">
-          <img src="assets/logo.jpg" alt="JBA Logo" class="w-11 h-11 rounded-full object-cover ring-1 ring-gold/60 bg-charcoal" />
-          <div>
-            <p class="font-display font-bold text-white text-lg">JBA Building &amp; Plastering</p>
-            <p class="text-xs text-white/60">189 Park Rd, Keynsham, Bristol BS31 1AT</p>
+  <!-- 10. Classic 3-Column White Footer + Neutral Towns Bar -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>Find Out More</h3>
+          <ul class="footer-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#about">About Jack</a></li>
+            <li><a href="#faqs">FAQs</a></li>
+            <li><a href="#contact">Free Quote</a></li>
+          </ul>
+          <div class="footer-rating">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            5.0 Stars &middot; 46 Google Reviews
           </div>
         </div>
-        <div class="flex flex-wrap gap-3">
-          <a href="tel:07710548918" class="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/15 px-4 py-2.5 text-sm font-semibold text-white transition">
-            Call 07710 548918
-          </a>
-          <a href="https://wa.me/447710548918?text=Hi%20Jack%2C%20I%20found%20JBA%20Building%20%26%20Plastering%20online%20and%20would%20like%20a%20quote." target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-xl gold-gradient px-4 py-2.5 text-sm font-bold text-charcoal hover:opacity-95 transition">
-            WhatsApp Jack
-          </a>
+
+        <div class="footer-col">
+          <h3>Our Services</h3>
+          <ul class="footer-links">
+            <li><a href="#services">Plastering &amp; Skimming</a></li>
+            <li><a href="#services">Venetian Plastering</a></li>
+            <li><a href="#services">Exterior Rendering</a></li>
+            <li><a href="#services">Extensions &amp; New Builds</a></li>
+            <li><a href="#services">Loft Conversions</a></li>
+            <li><a href="#services">Decorating &amp; Maintenance</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Get In Touch</h3>
+          <ul class="footer-links">
+            <li><a href="tel:07710548918"><strong>07710 548918</strong></a></li>
+            <li><a href="https://wa.me/447710548918?text=Hi%20Jack%2C%20I%20found%20JBA%20Building%20%26%20Plastering%20online%20and%20would%20like%20a%20quote." target="_blank" rel="noopener">WhatsApp Jack</a></li>
+            <li>189 Park Rd, Keynsham, Bristol BS31 1AT</li>
+            <li>Mon&ndash;Fri 7:30 am &ndash; 7:30 pm &middot; Sat 9&ndash;4 &middot; Sun 11&ndash;1</li>
+            <li><a href="https://www.facebook.com/JBABuilding/" target="_blank" rel="noopener">Facebook Page (100% Recommend)</a></li>
+          </ul>
         </div>
       </div>
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/50 text-center sm:text-left">
-        <p>&copy; 2026 JBA Building &amp; Plastering. Keynsham, Bristol &amp; Bath.</p>
-        <p>Concept website preview prepared for JBA Building &amp; Plastering</p>
-      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-towns">Keynsham &middot; Saltford &middot; Bristol &middot; Bath &middot; Brislington &middot; Stockwood &middot; Longwell Green &middot; Chew Valley</p>
+      <p class="footer-copy">&copy; 2026 JBA Building &amp; Plastering &middot; Concept website preview</p>
     </div>
   </footer>
 
-  <!-- Sticky Mobile Bottom Action Bar -->
-  <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-charcoal/95 backdrop-blur-md border-t border-white/15 px-3 py-2.5">
-    <div class="grid grid-cols-2 gap-2.5 max-w-md mx-auto">
-      <a href="tel:07710548918" class="inline-flex items-center justify-center gap-2 rounded-xl bg-white/15 text-white font-semibold py-3 text-sm active:scale-[0.98] transition">
-        <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-        Call Jack
-      </a>
-      <a href="https://wa.me/447710548918?text=Hi%20Jack%2C%20I%20found%20JBA%20Building%20%26%20Plastering%20online%20and%20would%20like%20a%20quote." target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-xl gold-gradient text-charcoal font-bold py-3 text-sm active:scale-[0.98] transition">
-        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.67-1.42 1.29-1.97 1.37-.5.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.18-.31.4-.44.54-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.08.13.08.73-.16 1.4z"/></svg>
-        WhatsApp Quote
-      </a>
-    </div>
+  <!-- Mobile Sticky Bottom Bar -->
+  <div class="mobile-bar">
+    <a href="tel:07710548918">Call 07710 548918</a>
+    <a href="https://wa.me/447710548918?text=Hi%20Jack%2C%20I%20found%20JBA%20Building%20%26%20Plastering%20online%20and%20would%20like%20a%20quote." target="_blank" rel="noopener">WhatsApp Quote</a>
   </div>
 
   <!-- Lightbox Modal -->
-  <div id="lightbox" data-open="false" class="hidden fixed inset-0 z-50 bg-charcoal/90 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
-    <div class="relative max-w-3xl w-full bg-charcoalSoft border border-white/15 rounded-2xl overflow-hidden shadow-2xl">
-      <button id="lightbox-close" type="button" aria-label="Close photo" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-charcoal/80 text-white hover:bg-gold hover:text-charcoal flex items-center justify-center transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-      </button>
-      <div class="bg-charcoal flex items-center justify-center max-h-[72vh] overflow-hidden">
-        <img id="lightbox-img" src="" alt="" class="max-h-[72vh] w-auto object-contain" />
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="lightbox-panel">
+      <button class="lightbox-close" id="lb-close" type="button" aria-label="Close photo">&times;</button>
+      <div class="lightbox-img-wrap">
+        <img id="lb-img" src="" alt="" />
       </div>
-      <div class="p-4 sm:p-5 text-white">
-        <h3 id="lightbox-title" class="font-display font-bold text-lg"></h3>
-        <p id="lightbox-desc" class="text-sm text-white/75 mt-1"></p>
+      <div class="lightbox-caption">
+        <h3 id="lb-title"></h3>
+        <p id="lb-desc"></p>
       </div>
     </div>
   </div>
 
   <script>
-    // Mobile menu toggle
-    const menuBtn = document.getElementById('menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    if (menuBtn && mobileMenu) {
-      menuBtn.addEventListener('click', () => {
-        const isHidden = mobileMenu.classList.toggle('hidden');
-        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+    // Mobile menu
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    menuToggle.addEventListener('click', () => {
+      const open = mobileNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
       });
-      mobileMenu.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-          mobileMenu.classList.add('hidden');
-          menuBtn.setAttribute('aria-expanded', 'false');
-        });
-      });
-    }
+    });
 
-    // Lightbox modal for project photos
+    // Lightbox modal for service photos
     const lightbox = document.getElementById('lightbox');
-    const lbImg = document.getElementById('lightbox-img');
-    const lbTitle = document.getElementById('lightbox-title');
-    const lbDesc = document.getElementById('lightbox-desc');
-    const lbClose = document.getElementById('lightbox-close');
+    const lbImg = document.getElementById('lb-img');
+    const lbTitle = document.getElementById('lb-title');
+    const lbDesc = document.getElementById('lb-desc');
+    const lbClose = document.getElementById('lb-close');
 
     function closeLightbox() {
-      lightbox.dataset.open = 'false';
-      lightbox.classList.add('hidden');
+      lightbox.classList.remove('open');
       document.body.style.overflow = '';
     }
 
-    document.querySelectorAll('[data-lightbox-src]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        lbImg.src = btn.dataset.lightboxSrc;
-        lbImg.alt = btn.dataset.lightboxTitle;
-        lbTitle.textContent = btn.dataset.lightboxTitle;
-        lbDesc.textContent = btn.dataset.lightboxDesc;
-        lightbox.classList.remove('hidden');
-        lightbox.dataset.open = 'true';
+    document.querySelectorAll('.service-tile').forEach(tile => {
+      tile.addEventListener('click', () => {
+        lbImg.src = tile.dataset.src;
+        lbImg.alt = tile.dataset.title;
+        lbTitle.textContent = tile.dataset.title;
+        lbDesc.textContent = tile.dataset.desc;
+        lightbox.classList.add('open');
         document.body.style.overflow = 'hidden';
       });
     });
@@ -751,59 +1830,24 @@
       if (e.target === lightbox) closeLightbox();
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && lightbox.dataset.open === 'true') closeLightbox();
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
     });
 
-    // Postcode coverage checker
-    const pcForm = document.getElementById('postcode-form');
-    const pcInput = document.getElementById('postcode-input');
-    const pcResult = document.getElementById('postcode-result');
-    const coveredPrefixes = [
-      'BS31', 'BS30', 'BS39', 'BS40',
-      'BA1', 'BA2',
-      'BS1', 'BS2', 'BS3', 'BS4', 'BS5', 'BS6', 'BS7', 'BS8',
-      'BS9', 'BS10', 'BS11', 'BS13', 'BS14', 'BS15', 'BS16'
-    ];
-
-    pcForm.addEventListener('submit', (e) => {
+    // WhatsApp quote form
+    document.getElementById('quote-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      const raw = pcInput.value.trim().toUpperCase().replace(/\s+/g, '');
-      if (!raw) {
-        pcResult.className = 'mt-4 rounded-xl px-4 py-3 text-sm font-medium bg-white/10 text-white/85';
-        pcResult.textContent = 'Enter the first part of your postcode, like BS31 or BA2.';
-        return;
-      }
-      // Match longest prefixes first
-      const sorted = [...coveredPrefixes].sort((a, b) => b.length - a.length);
-      const matched = sorted.find(prefix => {
-        if (!raw.startsWith(prefix)) return false;
-        const nextChar = raw.slice(prefix.length, prefix.length + 1);
-        return nextChar === '' || /[0-9]/.test(nextChar);
-      });
-      if (matched) {
-        pcResult.className = 'mt-4 rounded-xl px-4 py-3 text-sm font-medium bg-emerald-500/20 border border-emerald-400/40 text-emerald-200';
-        pcResult.textContent = `Yes — Jack covers ${matched} and surrounding areas! Send a quick WhatsApp message for a free quote.`;
-      } else {
-        pcResult.className = 'mt-4 rounded-xl px-4 py-3 text-sm font-medium bg-amber-500/20 border border-amber-400/40 text-amber-100';
-        pcResult.textContent = `Outside the usual Keynsham/Bristol/Bath list — drop Jack a quick call or WhatsApp on 07710 548918 to check availability.`;
-      }
-    });
+      const name = document.getElementById('f-name').value.trim();
+      const postcode = document.getElementById('f-postcode').value.trim();
+      const service = document.getElementById('f-service').value;
+      const message = document.getElementById('f-message').value.trim();
 
-    // Interactive WhatsApp Quote Builder
-    const waForm = document.getElementById('wa-quote-form');
-    waForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const service = document.getElementById('service-select').value;
-      const area = document.getElementById('quote-area').value.trim();
-      const details = document.getElementById('quote-details').value.trim();
-      const lines = [
-        'Hi Jack, I found JBA Building & Plastering online and would like a free quote.',
-        `Work needed: ${service}`
-      ];
-      if (area) lines.push(`Area / Postcode: ${area}`);
-      if (details) lines.push(`Details: ${details}`);
-      const url = `https://wa.me/447710548918?text=${encodeURIComponent(lines.join('\n'))}`;
-      window.open(url, '_blank', 'noopener');
+      const lines = ['Hi Jack, I found JBA Building & Plastering online and would like a free quote.'];
+      if (name) lines.push('Name: ' + name);
+      lines.push('Work needed: ' + service);
+      if (postcode) lines.push('Area / postcode: ' + postcode);
+      if (message) lines.push('Details: ' + message);
+
+      window.open('https://wa.me/447710548918?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
     });
   </script>
 </body>
