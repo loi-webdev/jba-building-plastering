@@ -12,19 +12,21 @@
 
   <style>
     :root {
-      --dark: #0D0E10;
-      --dark-bar: #090A0C;
-      --dark-soft: #17191D;
-      --dark-line: rgba(255, 255, 255, 0.16);
+      --dark: #0A0A0B;
+      --dark-bar: #060607;
+      --dark-soft: #16181C;
+      --dark-line: rgba(255, 255, 255, 0.14);
+      --steel: #2B2E33;
+      --silver: #B8BCC4;
       --white: #FFFFFF;
-      --warm-light: #F5F4F0;
-      --light-line: #E3DFD8;
-      --ink: #161719;
-      --muted: #52555A;
-      --gold: #B89B72;
-      --gold-hover: #A2855C;
-      --star: #E6AE35;
-      --footer-bar: #23252A;
+      --warm-light: #F2F3F5;
+      --light-line: #DFE2E7;
+      --ink: #141518;
+      --muted: #50545C;
+      --gold: #D8A138;
+      --gold-hover: #BD8722;
+      --star: #E5B23A;
+      --footer-bar: #1A1C20;
       --radius: 4px;
       --container: 1180px;
     }
@@ -183,7 +185,7 @@
       height: 48px;
       object-fit: cover;
       border-radius: var(--radius);
-      border: 1px solid rgba(184, 155, 114, 0.55);
+      border: 1px solid rgba(216, 161, 56, 0.6);
       background-color: #000;
       flex-shrink: 0;
     }
@@ -269,7 +271,7 @@
     /* 3. Full-Bleed Hero Banner */
     .hero {
       position: relative;
-      min-height: 540px;
+      min-height: clamp(660px, calc(100vh - 112px), 780px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -278,44 +280,106 @@
       background-image: url('assets/vaulted-loft.jpg');
       background-size: cover;
       background-position: center 22%;
-      padding: 84px 0 92px;
+      padding: 92px 0 88px;
     }
 
     .hero::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: rgba(10, 11, 13, 0.64);
+      background: rgba(10, 10, 11, 0.40);
     }
 
     .hero-content {
       position: relative;
       z-index: 1;
-      max-width: 980px;
+      max-width: 1140px;
+      width: 100%;
       margin: 0 auto;
       padding: 0 24px;
     }
 
     .hero h1 {
       margin: 0;
-      font-size: clamp(1.95rem, 4vw, 3.15rem);
+      font-size: clamp(2.05rem, 4.2vw, 3.35rem);
       font-weight: 700;
       line-height: 1.15;
       letter-spacing: -0.015em;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
     }
 
-    .hero h1 span {
+    .hero h1 .hero-static {
       display: block;
+      color: var(--white);
+    }
+
+    .rotate-wrap {
+      display: block;
+      position: relative;
+      height: 1.25em;
+      margin-top: 6px;
+      perspective: 600px;
+      overflow: hidden;
+    }
+
+    .rotate-word {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
       color: var(--gold);
-      margin-top: 4px;
+      font-weight: 700;
+      transform-origin: 50% 50% -0.35em;
+      opacity: 0;
+      transform: rotateX(-90deg);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+      white-space: nowrap;
+      will-change: transform, opacity;
+    }
+
+    .rotate-word.is-active {
+      opacity: 1;
+      transform: rotateX(0deg);
+    }
+
+    .rotate-word.is-leaving {
+      opacity: 0;
+      transform: rotateX(90deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rotate-word {
+        transition: none;
+        transform: none;
+      }
+      .rotate-word:not(:first-child) {
+        display: none;
+      }
+      .rotate-word:first-child {
+        opacity: 1;
+      }
+    }
+
+    .hero-divider {
+      width: min(380px, 65%);
+      height: 1px;
+      background: rgba(216, 161, 56, 0.85);
+      margin: 22px auto 28px;
+    }
+
+    .hero-text-band {
+      background: rgba(10, 10, 11, 0.62);
+      padding: 26px 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+      border-radius: 2px;
     }
 
     .hero-text {
-      margin: 22px auto 0;
-      max-width: 640px;
+      margin: 0;
       font-size: 16px;
-      line-height: 1.65;
-      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.94);
     }
 
     .hero-buttons {
@@ -326,13 +390,21 @@
       gap: 14px;
     }
 
+    .hero-trust-band {
+      background: rgba(10, 10, 11, 0.68);
+      max-width: 1100px;
+      margin: 26px auto 0;
+      padding: 11px 20px;
+      border-radius: 2px;
+    }
+
     .hero-trust {
-      margin-top: 26px;
-      font-size: 12px;
+      margin: 0;
+      font-size: 12.5px;
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.9);
+      color: var(--gold);
     }
 
     .hero-trust .stars {
@@ -364,12 +436,14 @@
       background-color: var(--white);
       color: var(--ink);
       border: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 3px solid var(--steel);
     }
 
     .trust-box.featured {
       background-color: var(--gold);
-      color: #111111;
+      color: #0A0A0B;
       border-color: var(--gold);
+      border-top-color: var(--gold);
     }
 
     .trust-box svg {
@@ -675,7 +749,7 @@
       height: 56px;
       object-fit: cover;
       border-radius: var(--radius);
-      border: 1px solid rgba(184, 155, 114, 0.6);
+      border: 1px solid rgba(216, 161, 56, 0.6);
       background-color: #000;
     }
 
@@ -751,7 +825,7 @@
       object-fit: cover;
     }
 
-    /* 8. Warm Sand-Gold Contact Block on Crisp White */
+    /* 8. JBA Gunmetal & Gold Contact Block on Crisp White */
     .contact-section {
       background-color: var(--white);
       padding: 80px 24px;
@@ -760,8 +834,9 @@
     .contact-box {
       max-width: 1080px;
       margin: 0 auto;
-      background-color: var(--gold);
-      color: #111111;
+      background-color: var(--dark-soft);
+      color: var(--white);
+      border-top: 4px solid var(--gold);
       border-radius: var(--radius);
       padding: 48px;
       display: grid;
@@ -774,7 +849,7 @@
       display: block;
       font-size: 12.5px;
       font-weight: 600;
-      color: #1B1813;
+      color: var(--silver);
       margin-bottom: 5px;
     }
 
@@ -784,7 +859,7 @@
       width: 100%;
       background-color: var(--white);
       color: var(--ink);
-      border: 1px solid rgba(17, 17, 17, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: var(--radius);
       padding: 11px 13px;
       margin-bottom: 14px;
@@ -794,7 +869,7 @@
     .contact-form input:focus,
     .contact-form select:focus,
     .contact-form textarea:focus {
-      outline: 2px solid var(--dark);
+      outline: 2px solid var(--gold);
       outline-offset: 0;
     }
 
@@ -814,23 +889,23 @@
       font-size: clamp(1.7rem, 2.8vw, 2.25rem);
       font-weight: 700;
       line-height: 1.18;
-      color: #111111;
+      color: var(--gold);
     }
 
     .contact-info p {
       margin: 0 0 22px;
       font-size: 15px;
       line-height: 1.65;
-      color: #1E1A14;
+      color: var(--silver);
     }
 
     .contact-details {
       list-style: none;
       margin: 22px 0 0;
       padding: 18px 0 0;
-      border-top: 1px solid rgba(17, 17, 17, 0.22);
+      border-top: 1px solid var(--dark-line);
       font-size: 14px;
-      color: #1A1611;
+      color: rgba(255, 255, 255, 0.88);
     }
 
     .contact-details li {
@@ -838,7 +913,7 @@
     }
 
     .contact-details strong {
-      color: #111111;
+      color: var(--gold);
     }
 
     /* 9. FAQ Accordion on Black */
@@ -1140,16 +1215,42 @@
       }
 
       .hero {
-        min-height: 460px;
-        padding: 64px 0 80px;
+        min-height: 520px;
+        padding: 64px 0 72px;
       }
 
       .hero-content {
         padding: 0 18px;
       }
 
+      .hero h1 {
+        font-size: 1.85rem;
+      }
+
+      .rotate-word {
+        font-size: 1.55rem;
+      }
+
+      .hero-divider {
+        margin: 16px auto 22px;
+      }
+
+      .hero-text-band {
+        padding: 18px 20px;
+      }
+
       .hero-text {
         font-size: 14.5px;
+        line-height: 1.6;
+      }
+
+      .hero-trust-band {
+        margin-top: 20px;
+        padding: 10px 14px;
+      }
+
+      .hero-trust {
+        font-size: 11px;
       }
 
       .hero-buttons {
@@ -1302,19 +1403,28 @@
     <section class="hero">
       <div class="hero-content">
         <h1>
-          Quality Plastering &amp; Building
-          <span>Across Keynsham, Bristol &amp; Bath</span>
+          <span class="hero-static">Quality Plastering &amp; Building</span>
+          <span class="rotate-wrap" aria-live="polite">
+            <span class="rotate-word is-active">For Homeowners</span>
+            <span class="rotate-word">Across Keynsham &amp; Bristol</span>
+            <span class="rotate-word">And Around Bath</span>
+          </span>
         </h1>
-        <p class="hero-text">
-          Over 8 years of trusted plastering, Venetian plastering, exterior rendering, extensions and home renovations. Straightforward pricing, tidy work and a smooth finish you can paint straight onto.
-        </p>
+        <div class="hero-divider" aria-hidden="true"></div>
+        <div class="hero-text-band">
+          <p class="hero-text">
+            At JBA Building &amp; Plastering, we bring over 8 years of hands-on plastering, Venetian plastering, exterior rendering, extensions and home renovations across Keynsham, Bristol and Bath. Whether it&rsquo;s a single room skim, covering an Artex ceiling, a loft conversion or structural building work, we deliver a glass-smooth finish at a fair price and leave your home spotless at the end of every day.
+          </p>
+        </div>
         <div class="hero-buttons">
           <a href="#contact" class="btn btn-gold">Get Your Free Quote</a>
           <a href="https://wa.me/447710548918?text=Hi%20Jack%2C%20I%20found%20JBA%20Building%20%26%20Plastering%20online%20and%20would%20like%20a%20quote." target="_blank" rel="noopener" class="btn btn-outline-white">WhatsApp Jack &middot; 07710 548918</a>
         </div>
-        <p class="hero-trust">
-          <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5 Star Rated on Google and Facebook
-        </p>
+        <div class="hero-trust-band">
+          <p class="hero-trust">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5 Star Rated on Google and Facebook
+          </p>
+        </div>
       </div>
     </section>
 
@@ -1623,7 +1733,7 @@
       </div>
     </section>
 
-    <!-- 8. Warm Sand-Gold Contact Block on White -->
+    <!-- 8. JBA Gunmetal & Gold Contact Block on White -->
     <section class="contact-section" id="contact">
       <div class="contact-box">
         <form class="contact-form" id="quote-form">
@@ -1653,13 +1763,13 @@
           <label for="f-message">How can Jack help?</label>
           <textarea id="f-message" placeholder="Briefly describe the room, ceiling or building work you need a quote for."></textarea>
 
-          <button type="submit" class="btn btn-dark" style="width:100%;">Send Quote via WhatsApp</button>
+          <button type="submit" class="btn btn-gold" style="width:100%;">Send Quote via WhatsApp</button>
         </form>
 
         <div class="contact-info">
           <h2>Contact Your Local Keynsham Plasterer</h2>
           <p>Fill in a few quick details and it will open a ready-to-send WhatsApp message straight to Jack. Prefer to speak on the phone? Call anytime during opening hours.</p>
-          <a href="tel:07710548918" class="btn btn-dark">Call 07710 548918</a>
+          <a href="tel:07710548918" class="btn btn-gold">Call 07710 548918</a>
           <ul class="contact-details">
             <li><strong>Phone / WhatsApp:</strong> <a href="tel:07710548918">07710 548918</a></li>
             <li><strong>Address:</strong> 189 Park Rd, Keynsham, Bristol BS31 1AT</li>
@@ -1849,6 +1959,26 @@
 
       window.open('https://wa.me/447710548918?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
     });
+
+    // Rotating hero headline (3D vertical flip)
+    const rotateWords = document.querySelectorAll('.rotate-word');
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (rotateWords.length > 1 && !prefersReducedMotion) {
+      let currentIdx = 0;
+      setInterval(() => {
+        const current = rotateWords[currentIdx];
+        const nextIdx = (currentIdx + 1) % rotateWords.length;
+        const next = rotateWords[nextIdx];
+        current.classList.remove('is-active');
+        current.classList.add('is-leaving');
+        next.classList.remove('is-leaving');
+        next.classList.add('is-active');
+        setTimeout(() => {
+          current.classList.remove('is-leaving');
+        }, 600);
+        currentIdx = nextIdx;
+      }, 2800);
+    }
   </script>
 </body>
 </html>
